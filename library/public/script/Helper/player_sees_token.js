@@ -6,18 +6,32 @@ function player_sees_token(playerName, tokenID) {
     MTScript.setVariable("target", tokenID);
     var targetToken = MapTool.tokens.getTokenByID(tokenID);
     var results = [];
-    for (var s in pcTokens) {
-        if (pcTokens[s] != null) {
-            MTScript.setVariable("source", pcTokens[s].getId());
-            MTScript.setVariable("mapRef", pcTokens[s].getMapName());
-            if (targetToken.getMapName() == pcTokens[s].getMapName()) {
-                MTScript.evalMacro("[h: result = canSeeToken(target, source, mapRef)]");
-                results = JSON.parse(MTScript.getVariable("result"));
-                if (results.length > 0) {
-                    return true;
+    var testToken = null;
+    try {
+        for (var s in pcTokens) {
+            testToken = pcTokens[s];
+            if (testToken != null) {
+                MTScript.setVariable("source", testToken.getId());
+                MTScript.setVariable("mapRef", testToken.getMapName());
+                if (targetToken.getMapName() == testToken.getMapName()) {
+                    MTScript.evalMacro("[h: result = canSeeToken(target, source, mapRef)]");
+                    results = JSON.parse(MTScript.getVariable("result"));
+                    if (results.length > 0) {
+                        return true;
+                    }
                 }
             }
         }
+    } catch (e) {
+        if (String(e).startsWith("Error: PZ2E")) {
+            throw e;
+        }
+        MapTool.chat.broadcast("Error in player_sees_token");
+        MapTool.chat.broadcast("playerName: " + String(playerName));
+        MapTool.chat.broadcast("tokenID: " + String(tokenID));
+        MapTool.chat.broadcast("tokenID: " + String(testToken));
+        MapTool.chat.broadcast("" + e + "\n" + e.stack);
+        throw new Error("PZ2E: Error in player_sees_token");
     }
     return false;
 }

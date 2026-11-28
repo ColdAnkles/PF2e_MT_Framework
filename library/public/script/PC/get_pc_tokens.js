@@ -13,13 +13,14 @@ function get_pc_tokens(playerName = null) {
     }
     tokenList.sort();
     tokenList = tokenList.filter((value, index, array) => array.indexOf(value) === index);
+    let returnList = [];
     for (var t in tokenList) {
         let nT = MapTool.tokens.getTokenByID(tokenList[t]);
         if (nT != null) {
-            tokenList[t] = nT;
+            returnList.push(nT);
         }
     }
-    return tokenList;
+    return returnList;
 }
 
 MTScript.registerMacro("ca.pz2e.get_pc_tokens", get_pc_tokens);
