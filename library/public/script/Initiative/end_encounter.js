@@ -18,9 +18,17 @@ function end_encounter() {
         thisToken.setProperty("actionsLeft", 0);
         thisToken.setProperty("reactionsLeft", 0);
         if (get_token_property_type(thisToken) == "PZ2E_Character") {
-            let foundryActor = JSON.parse(thisToken.getProperty("foundryActor"));
-            foundryActor.damageTracker.value = 0;
-            thisToken.setProperty("foundryActor", JSON.stringify(foundryActor));
+            if (thisToken.isPC()) {
+                let pcToken = MapTool.tokens.getTokenByID(thisToken.getProperty("myID"));
+                let foundryActor = JSON.parse(pcToken.getProperty("foundryActor"));
+                foundryActor.damageTracker.value = 0;
+                pcToken.setProperty("foundryActor", JSON.stringify(foundryActor));
+                update_my_tokens(pcToken);
+            } else {
+                let foundryActor = JSON.parse(thisToken.getProperty("foundryActor"));
+                foundryActor.damageTracker.value = 0;
+                thisToken.setProperty("foundryActor", JSON.stringify(foundryActor));
+            }
         }
     }
     MTScript.evalMacro("[h: removeAllFromInitiative()]");
