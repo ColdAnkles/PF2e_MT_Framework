@@ -331,10 +331,11 @@ function spell_action(actionData, actingToken) {
 				displayData.system.description.value += "Basic "
 			}
 			if (actingToken.isPC()) {
-				displayData.system.description.value += capitalise(spellData.system.defense.save.statistic) + " Save, DC " + castData.spellDC + "</div>";
+				displayData.system.description.value += capitalise(spellData.system.defense.save.statistic) + " Save, DC " + castData.spellDC;
 			} else {
-				displayData.system.description.value += capitalise(spellData.system.defense.save.statistic) + "@GM[ Save, DC " + castData.spellDC + "]</div>";
+				displayData.system.description.value += capitalise(spellData.system.defense.save.statistic) + "@GM[ Save, DC " + castData.spellDC + "]";
 			}
+			displayData.system.description.value += "</b></div>";
 		}
 	} catch (e) {
 		MapTool.chat.broadcast("Error in spell_action during spell-save");

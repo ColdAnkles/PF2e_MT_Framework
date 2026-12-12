@@ -31,13 +31,6 @@ function clean_description(description, removeLineBreaks = true, removeHR = true
 	cleanDescription = cleanDescription.replaceAll(/<span class=\"action-glyph\">3.?<\/span>/g, icon_img("3action", additionalData.invertImages) + " ");
 	cleanDescription = cleanDescription.replaceAll(/<span class=\"action-glyph\">R.?<\/span>/g, icon_img("reaction", additionalData.invertImages) + " ");
 
-	let gmRegex = /@GM\[([a-zA-Z0-9,. ]*)\]/g
-	if (additionalData.gm) {
-		cleanDescription = cleanDescription.replace(gmRegex, (match, p1) => { return p1; });
-	} else {
-		cleanDescription = cleanDescription.replaceAll(gmRegex, " Save");
-	}
-
 	if (removeP) {
 		cleanDescription = cleanDescription.replaceAll("<p>", "").replaceAll(".</p>", ". ").replaceAll("</p>", " ");
 	} else {
@@ -72,7 +65,9 @@ function clean_description(description, removeLineBreaks = true, removeHR = true
 	let descriptionTokens = [cleanDescription];
 	var identities = ["text"];
 
+	let gmRegex = /@GM\[([a-zA-Z0-9,. ]*)\]/g;
 	var regexes = [
+		{ "regex": gmRegex, "ident": "gm"},
 		{ "regex": /((floor|ceil|max|min)\([^d)(]*(?:\([^d)(]*(?:\([^d)(]*(?:\([^d)(]*\)[^d)(]*)*\)[^d)(]*)*\)[^d)(]*)*\))/gm, "ident": "calc" },
 		{ "regex": /resolve\([^()]*\)/gm, "ident": "resolve" },
 		{ "regex": /(@Template\[[^\[\]]*\])({[^\[\]]*})?/gm, "ident": "template" },
@@ -115,6 +110,9 @@ function clean_description(description, removeLineBreaks = true, removeHR = true
 		if (identities[t] == "text") {
 			finalDescription.pc.push(descriptionTokens[t]);
 			finalDescription.gm.push(descriptionTokens[t]);
+		} else if (identities[t] == "gm") {
+			finalDescription.gm.push(descriptionTokens[t].replace(gmRegex, (match, p1) => { return p1; }));
+			finalDescription.pc.push(descriptionTokens[t].replaceAll(gmRegex, " Save"));
 		} else if (identities[t] == "calc") {
 			let clean = clean_calculations(descriptionTokens[t], additionalData);
 			finalDescription.pc.push(clean);
