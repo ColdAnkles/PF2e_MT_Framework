@@ -9,21 +9,27 @@ function build_item_list(itemType, sortKey, sortDir, searchKey = "", relatedToke
     try {
         itemList = JSON.parse(read_data("pz2e_" + itemType));
     } catch (e) {
+		if (String(e).startsWith("Error: PZ2E")) {
+			throw e;
+		}
         MapTool.chat.broadcast("Error in build_item_list during read_item_list");
         MapTool.chat.broadcast("itemType: " + itemType);
         MapTool.chat.broadcast("itemList_raw: " + read_data("pz2e_" + itemType));
         MapTool.chat.broadcast("" + e + "\n" + e.stack);
-        return;
+		throw new Error("PZ2E: Error in build_item_list during read_item_list");
     }
     let enabledSources = null;
 
     try {
         enabledSources = JSON.parse(read_data("pz2e_enabledSources"));
     } catch (e) {
+		if (String(e).startsWith("Error: PZ2E")) {
+			throw e;
+		}
         MapTool.chat.broadcast("Error in build_item_list during read_enabled_sources");
         MapTool.chat.broadcast("enabledSources_raw: " + read_data("pz2e_enabledSources"));
         MapTool.chat.broadcast("" + e + "\n" + e.stack);
-        return;
+		throw new Error("PZ2E: Error in build_item_list during read_enabled_sources");
     }
 
     let itemSorted = [];
@@ -48,16 +54,30 @@ function build_item_list(itemType, sortKey, sortDir, searchKey = "", relatedToke
 
     let foundryData = null;
     let relatedToken = null;
-    if (relatedTokenID != null) {
-        relatedToken = MapTool.tokens.getTokenByID(relatedTokenID);
-        if (!(relatedToken.getName().includes("Lib:"))) {
-            relatedToken = MapTool.tokens.getTokenByID(relatedToken.getProperty("myID"));
+    try {
+        if (relatedTokenID != null) {
+            relatedToken = MapTool.tokens.getTokenByID(relatedTokenID);
+            if (relatedToken.isPC() && !(relatedToken.getName().includes("Lib:"))) {
+                relatedToken = MapTool.tokens.getTokenByID(relatedToken.getProperty("myID"));
+            }
+            returnHTML += "<input type='hidden' name='tokenID' value='" + relatedTokenID + "'></input>";
+            foundryData = JSON.parse(relatedToken.getProperty("foundryActor"));
+            if (!("extraMacros" in foundryData)) {
+                foundryData.extraMacros = [];
+            }
         }
-        returnHTML += "<input type='hidden' name='tokenID' value='" + relatedTokenID + "'></input>";
-        foundryData = JSON.parse(relatedToken.getProperty("foundryActor"));
-        if (!("extraMacros" in foundryData)) {
-            foundryData.extraMacros = [];
+    } catch (e) {
+		if (String(e).startsWith("Error: PZ2E")) {
+			throw e;
+		}
+        MapTool.chat.broadcast("Error in build_item_list during get relatedTokenID");
+        MapTool.chat.broadcast("relatedTokenID: " + relatedTokenID);
+        MapTool.chat.broadcast("relatedToken: " + String(relatedToken));
+        if (relatedToken != null){
+            MapTool.chat.broadcast("relatedToken.getName(): " + String(relatedToken.getName()));
         }
+        MapTool.chat.broadcast("" + e + "\n" + e.stack);
+		throw new Error("PZ2E: Error in build_item_list during get relatedTokenID");
     }
     returnHTML += "</div></form>";
 
