@@ -60,13 +60,13 @@ function pz2e_statsheet(tokenID, action, shiftState, controlState) {
                 throw new Error("PZ2E: Error in pz2e_statsheet during player data get");
             }
             let themeData = JSON.parse(read_data("pz2e_themes"))[read_data("selectedTheme")];
-            overlayHTML = "<html><head><link rel='stylesheet' type='text/css' href='lib://ca.pz2e/css/" + themeData.css + "'/></head><body>";
-
-            overlayHTML += "<div class='statsheet' style='position:absolute; left:5; bottom:0;'>";
-            overlayHTML += "<div class='statsheet_title'><img src='" + tokenImage + "' height=150 width=150></img>";
-            overlayHTML += "<div><b>" + token.getName().replace("Lib:", "") + "</b></div>";
 
             if (tokenVisible || isGM) {
+                overlayHTML = "<html><head><link rel='stylesheet' type='text/css' href='lib://ca.pz2e/css/" + themeData.css + "'/></head><body>";
+
+                overlayHTML += "<div class='statsheet' style='position:absolute; left:5; bottom:0;'>";
+                overlayHTML += "<div class='statsheet_title'><img src='" + tokenImage + "' height=150 width=150></img>";
+                overlayHTML += "<div><b>" + token.getName().replace("Lib:", "") + "</b></div>";
                 if (tokenPropType != "PZ2E_Hazard") {
                     let tokenHP = Number(token.getProperty("HP"));
                     if (tokenPropType == "PZ2E_Character" && tokenHP != 0) {
@@ -138,7 +138,7 @@ function pz2e_statsheet(tokenID, action, shiftState, controlState) {
 
             let statEntries = [];
 
-            if (isGM || tokenOwners.includes(playerName)) {
+            if (isGM || (tokenVisible && tokenOwners.includes(playerName))) {
                 overlayHTML += "</div>";
                 try {
                     if (tokenPropType == "PZ2E_Character") {

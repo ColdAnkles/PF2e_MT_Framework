@@ -1,7 +1,7 @@
 "use strict";
 
 function get_token_visible_to_players(tokenID) {
-    if (typeof (tokenID) != "String") {
+    if (typeof (tokenID) != "string") {
         tokenID = tokenID.getId();
     }
     MTScript.setVariable("tokenID", tokenID);

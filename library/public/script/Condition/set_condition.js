@@ -114,6 +114,9 @@ function set_condition(conditionName, token, conditionValue = null, silent = fal
 			}
 		} else if ((conditionValue == null && !(conditionName in tokenConditions)) || Number(conditionValue) > 0) {
 			if (!silent) {
+				if (!token.isPC() && !any_player_sees_token(token)){
+					conditionData.system.gmOnly = true;
+				}
 				chat_display(conditionData);
 			}
 			tokenConditions[conditionName] = conditionData;
