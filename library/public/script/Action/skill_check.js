@@ -411,6 +411,9 @@ function skill_check(checkToken, altStat = false, checkData = null, extraScopes 
 				displayData.system.appliedEffects = effect_bonus_raw.appliedEffects;
 				displayData.system.gmOnly = checkData.secretCheck;
 				chat_display(displayData);
+				if (checkToken.isPC() && checkData.secretCheck) {
+					chat_display({ "name": checkToken.getName() + " attempts a " + checkData.skillName + " check!", "system": { "description": { "value": checkData.flavourText }, "pcOnly": true } });
+				}
 			}
 
 			if (!(isNaN(initiative)) && "increaseMAP" in checkData && checkData.increaseMAP) {

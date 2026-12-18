@@ -218,11 +218,17 @@ function chat_display(displayData, broadcast = true, additionalData = { "rollDic
 		displayData.system.gmOnly = false;
 	}
 
+	if (!("pcOnly" in displayData.system)) {
+		displayData.system.pcOnly = false;
+	}
+
 	if (broadcast) {
 		if (!(displayData.system.gmOnly)) {
 			MapTool.chat.broadcastTo(["not-gm"], outputText);
 		}
-		MapTool.chat.broadcastTo(["gm"], gmOutputText);
+		if (!(displayData.system.pcOnly)) {
+			MapTool.chat.broadcastTo(["gm"], gmOutputText);
+		}
 	} else {
 		return "<html>" + outputText + "</html>";
 	}
