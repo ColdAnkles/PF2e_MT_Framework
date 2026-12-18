@@ -6,7 +6,19 @@ function getTokenWeaknesses(token) {
     }
 
     let tokenWeaknesses = JSON.parse(token.getProperty("weaknesses"));
+    let extraWeaknesses = calculate_bonus(token, "Weakness", false).otherEffects.additionalWeakness;
     let trueWeaknesses = {};
+
+    for (var w in extraWeaknesses) {
+        var tW = extraWeaknesses[w];
+        if (typeof (tW.type) != "string") {
+            for (var t in tW.type) {
+                tokenWeaknesses.push({ "type": tW.type[t], "value": tW.value });
+            }
+        } else {
+            tokenWeaknesses.push(tW);
+        }
+    }
 
     for (var w in tokenWeaknesses) {
         let weakData = tokenWeaknesses[w];
