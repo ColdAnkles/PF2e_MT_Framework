@@ -192,7 +192,9 @@ function spell_action(actionData, actingToken) {
 			}
 			displayData.system.description.value += "<b>Targets</b> " + spellData.system.target.value;
 		}
-		displayData.system.description.value += "<br />";
+		if (displayData.system.description.value != "") {
+			displayData.system.description.value += "<br />";
+		}
 
 		let hasDuration = spellData.system.duration != null && spellData.system.duration != "" && spellData.system.duration.value != "" && spellData.system.duration.value != null;
 		if (hasDuration) {
