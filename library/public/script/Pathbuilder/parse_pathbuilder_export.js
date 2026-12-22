@@ -257,7 +257,7 @@ function parse_pathbuilder_export(data) {
 	try {
 		for (var r in data.resistances) {
 			let resString = data.resistances[r].split(" ");
-			characterData.resistances.push({ "type": resString[0], "value": Number(resString[1]) })
+			characterData.resistances.push({ "type": resString[0].toLowerCase(), "value": Number(resString[1]) })
 		}
 	} catch (e) {
 		if (String(e).startsWith("Error: PZ2E")) {
