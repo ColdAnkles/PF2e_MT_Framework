@@ -5,12 +5,20 @@ function capitalise(aString) {
 		return "";
 	}
 	let words = aString.split(" ");
-	return words.map((word) => {
+	words = words.map((word) => {
 		if (word == "") {
 			return word;
 		}
 		return word[0].toUpperCase() + word.substring(1);
 	}).join(" ");
+	words = words.split("-");
+	words = words.map((word) => {
+		if (word == "") {
+			return word;
+		}
+		return word[0].toUpperCase() + word.substring(1);
+	}).join("-");
+	return words;
 }
 
 MTScript.registerMacro("ca.pz2e.capitalise", capitalise);
